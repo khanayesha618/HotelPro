@@ -2,18 +2,19 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
 <title>Kanpur & Lucknow Hotels Booking</title>
 <style>
-*{color-scheme:light}
-body{font-family:Arial;background:#f2f2f2 !important;color:#222 !important;margin:0;padding:15px}
-h1{text-align:center;color:#222}
-input,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc;font-size:16px;box-sizing:border-box;background:white;color:black}
-.card{background:white !important;color:#222 !important;border-radius:12px;overflow:hidden;margin:15px 0;box-shadow:0 2px 8px #0002}
-.card img{width:100%;height:200px;object-fit:cover;background:#ddd}
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:15px}
+h1{text-align:center}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc;font-size:16px;box-sizing:border-box;background:white}
+.card{background:white;border-radius:12px;overflow:hidden;margin:15px 0;box-shadow:0 2px 8px #0002}
+.card img{width:100%;height:200px;object-fit:cover}
 .card-body{padding:15px}
 .price{color:green;font-weight:bold;font-size:18px}
 button{background:#25D366;color:white;border:none;padding:12px;width:100%;border-radius:8px;font-size:16px;margin-top:10px}
+#formDiv{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000a;overflow:auto}
+#formBox{background:white;margin:20px;padding:20px;border-radius:12px}
+.close{background:red}
 </style>
 </head>
 <body>
@@ -25,34 +26,43 @@ button{background:#25D366;color:white;border:none;padding:12px;width:100%;border
 <option value="lucknow">Lucknow</option>
 </select>
 <div id="hotels">
-
 <div class="card" data-name="taj hotel lucknow" data-city="lucknow">
 <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80">
-<div class="card-body"><h3>Taj Hotel - Lucknow</h3><p>⭐ 4.8 | Luxury Rooms | Free Breakfast</p><p class="price">₹4000 / night</p><button onclick="book('Taj Hotel Lucknow')">Book Now</button></div>
+<div class="card-body"><h3>Taj Hotel - Lucknow</h3><p>⭐ 4.8 | Luxury Rooms | Free Breakfast</p><p class="price">₹4000 / night</p><button onclick="openForm('Taj Hotel Lucknow')">Book Now</button></div>
 </div>
-
 <div class="card" data-name="landmark hotel kanpur" data-city="kanpur">
 <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80">
-<div class="card-body"><h3>Landmark Hotel - Kanpur</h3><p>⭐ 4.5 | Pool | Family Rooms</p><p class="price">₹2500 / night</p><button onclick="book('Landmark Hotel Kanpur')">Book Now</button></div>
+<div class="card-body"><h3>Landmark Hotel - Kanpur</h3><p>⭐ 4.5 | Pool | Family Rooms</p><p class="price">₹2500 / night</p><button onclick="openForm('Landmark Hotel Kanpur')">Book Now</button></div>
 </div>
-
 <div class="card" data-name="regency hotel kanpur" data-city="kanpur">
 <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=80">
-<div class="card-body"><h3>Regency Hotel - Kanpur</h3><p>⭐ 4.3 | City Center | AC Rooms</p><p class="price">₹3000 / night</p><button onclick="book('Regency Hotel Kanpur')">Book Now</button></div>
+<div class="card-body"><h3>Regency Hotel - Kanpur</h3><p>⭐ 4.3 | City Center | AC Rooms</p><p class="price">₹3000 / night</p><button onclick="openForm('Regency Hotel Kanpur')">Book Now</button></div>
 </div>
-
 <div class="card" data-name="royal cliff kanpur" data-city="kanpur">
 <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80">
-<div class="card-body"><h3>Royal Cliff - Kanpur</h3><p>⭐ 4.2 | Deluxe Rooms</p><p class="price">₹1800 / night</p><button onclick="book('Royal Cliff Kanpur')">Book Now</button></div>
+<div class="card-body"><h3>Royal Cliff - Kanpur</h3><p>⭐ 4.2 | Deluxe Rooms</p><p class="price">₹1800 / night</p><button onclick="openForm('Royal Cliff Kanpur')">Book Now</button></div>
 </div>
-
 <div class="card" data-name="ganges grand kanpur" data-city="kanpur">
 <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80">
-<div class="card-body"><h3>Ganges Grand - Kanpur</h3><p>⭐ 4.6 | River View</p><p class="price">₹3500 / night</p><button onclick="book('Ganges Grand Kanpur')">Book Now</button></div>
+<div class="card-body"><h3>Ganges Grand - Kanpur</h3><p>⭐ 4.6 | River View</p><p class="price">₹3500 / night</p><button onclick="openForm('Ganges Grand Kanpur')">Book Now</button></div>
 </div>
-
+</div>
+<div id="formDiv">
+<div id="formBox">
+<h2 id="hotelName">Book Hotel</h2>
+<input type="text" id="name" placeholder="Apna Naam">
+<input type="tel" id="phone" placeholder="Phone Number">
+<label>Check-in Date</label>
+<input type="date" id="checkin">
+<label>Check-out Date</label>
+<input type="date" id="checkout">
+<input type="number" id="guests" placeholder="Kitne log? Ex: 2">
+<button onclick="submitForm()">Confirm Booking</button>
+<button class="close" onclick="document.getElementById('formDiv').style.display='none'">Band Karo</button>
+</div>
 </div>
 <script>
+let selectedHotel="";
 function filterHotels(){
 let s=document.getElementById('search').value.toLowerCase();
 let c=document.getElementById('city').value.toLowerCase();
@@ -62,7 +72,21 @@ let city=card.getAttribute('data-city');
 if(name.includes(s) && (c==="" || city===c)){card.style.display="block"}else{card.style.display="none"}
 });
 }
-function book(name){alert(name+" ke liye booking request bheji gayi!")}
+function openForm(hotel){
+selectedHotel=hotel;
+document.getElementById('hotelName').innerText=hotel+" - Booking Form";
+document.getElementById('formDiv').style.display='block';
+}
+function submitForm(){
+let n=document.getElementById('name').value;
+let p=document.getElementById('phone').value;
+let ci=document.getElementById('checkin').value;
+let co=document.getElementById('checkout').value;
+let g=document.getElementById('guests').value;
+if(n==""||p==""){alert("Naam aur Phone bharo!");return;}
+alert("Booking Confirm! \nHotel: "+selectedHotel+"\nNaam: "+n+"\nPhone: "+p+"\nCheck-in: "+ci+"\nCheck-out: "+co+"\nGuests: "+g);
+document.getElementById('formDiv').style.display='none';
+}
 </script>
 </body>
 </html>
