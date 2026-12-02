@@ -15,12 +15,17 @@ button{background:#ff5a5f;color:white;padding:10px;border:none;border-radius:5px
 <div class="card">
 <h2>Taj Hotel - Kanpur</h2>
 <p>Price: Rs.2999 / night</p>
-<button>Book Now</button>
+<button onclick="bookHotel('Taj Hotel - Kanpur')">Book Now</button>
 </div>
 <div class="card">
 <h2>Grand Plaza - Lucknow</h2>
 <p>Price: Rs.3499 / night</p>
-<button>Book Now</button>
+<button onclick="bookHotel('Grand Plaza - Lucknow')">Book Now</button>
 </div>
+<script>
+function bookHotel(name){
+alert(name + ' Book Ho Raha Hai!');
+}
+</script>
 </body>
 </html>
