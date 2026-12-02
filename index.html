@@ -82,4 +82,88 @@ alert("Thank you "+name+"! "+hotel+" me aapki booking "+date+" ko confirm ho gay
 }
 </script>
 </body>
+</html><!DOCTYPE html>
+<html>
+<head>
+<title>Kanpur & Lucknow Hotels</title>
+<style>
+body{font-family:Arial;text-align:center;background:#fff8f0}
+.hotel{background:white;padding:15px;margin:10px;border-radius:10px;box-shadow:0 0 10px #ddd}
+button{background:#ff5a00;color:white;padding:10px 20px;border:none;border-radius:5px}
+input{padding:8px;margin:5px}
+h2{color:#ff5a00}
+</style>
+</head>
+<body>
+<h1>🏨 Kanpur & Lucknow Hotels Booking</h1>
+
+<h2>Kanpur Hotels</h2>
+
+<div class="hotel">
+<h3>Taj Hotel - Kanpur</h3>
+<p>Price: ₹4000 / night</p>
+<input type="text" id="name1" placeholder="Apna Naam">
+<input type="date" id="date1">
+<br><button onclick="book('Taj Hotel','name1','date1')">Book Karo</button>
+</div>
+
+<div class="hotel">
+<h3>Landmark Hotel - Kanpur</h3>
+<p>Price: ₹2500 / night</p>
+<input type="text" id="name2" placeholder="Apna Naam">
+<input type="date" id="date2">
+<br><button onclick="book('Landmark Hotel','name2','date2')">Book Karo</button>
+</div>
+
+<div class="hotel">
+<h3>Regency Hotel - Kanpur</h3>
+<p>Price: ₹3000 / night</p>
+<input type="text" id="name3" placeholder="Apna Naam">
+<input type="date" id="date3">
+<br><button onclick="book('Regency Hotel','name3','date3')">Book Karo</button>
+</div>
+
+<div class="hotel">
+<h3>Royal Cliff - Kanpur</h3>
+<p>Price: ₹1800 / night</p>
+<input type="text" id="name4" placeholder="Apna Naam">
+<input type="date" id="date4">
+<br><button onclick="book('Royal Cliff','name4','date4')">Book Karo</button>
+</div>
+
+<div class="hotel">
+<h3>Ganges Grand - Kanpur</h3>
+<p>Price: ₹3500 / night</p>
+<input type="text" id="name5" placeholder="Apna Naam">
+<input type="date" id="date5">
+<br><button onclick="book('Ganges Grand','name5','date5')">Book Karo</button>
+</div>
+
+<h2>Lucknow Hotels</h2>
+
+<div class="hotel">
+<h3>Clarks Avadh - Lucknow</h3>
+<p>Price: ₹4500 / night</p>
+<input type="text" id="name6" placeholder="Apna Naam">
+<input type="date" id="date6">
+<br><button onclick="book('Clarks Avadh','name6','date6')">Book Karo</button>
+</div>
+
+<div class="hotel">
+<h3>Taj Mahal - Lucknow</h3>
+<p>Price: ₹6000 / night</p>
+<input type="text" id="name7" placeholder="Apna Naam">
+<input type="date" id="date7">
+<br><button onclick="book('Taj Mahal Lucknow','name7','date7')">Book Karo</button>
+</div>
+
+<script>
+function book(hotel, n, d){
+let name=document.getElementById(n).value;
+let date=document.getElementById(d).value;
+if(!name || !date){alert("Naam aur Date daalo!");return;}
+alert("Thank you "+name+"! "+hotel+" me aapki booking "+date+" ko confirm ho gayi!");
+}
+</script>
+</body>
 </html>
