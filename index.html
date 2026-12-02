@@ -24,8 +24,16 @@ button{background:#ff5a5f;color:white;padding:10px;border:none;border-radius:5px
 <button onclick="bookHotel('Grand Plaza - Lucknow')">Book Now</button>
 </div>
 <script>
-function bookHotel(name){
-alert(name + ' Book Ho Raha Hai!');
+function bookHotel(name) {
+  document.getElementById("bookForm").style.display = "block";
+  document.getElementById("hotelName").innerText = name + " Book Karo";
+  document.getElementById("bookForm").scrollIntoView();
+}
+function confirmBook() {
+  let naam = document.getElementById("userName").value;
+  let date = document.getElementById("userDate").value;
+  alert("Thank you " + naam + "! Aapki booking " + date + " ko confirm ho gayi!");
+  document.getElementById("bookForm").style.display = "none";
 }
 function searchHotel(){
 let input = document.getElementById('searchBox').value.toLowerCase();
@@ -40,5 +48,13 @@ hotels[i].style.display = 'none';
 }
 }
 </script>
+<div id="bookForm" style="display:none; background:white; color:black; padding:20px; margin:20px; border-radius:10px;">
+  <h3 id="hotelName"></h3>
+  <p>Apna Naam:</p>
+  <input id="userName" type="text" placeholder="Naam likho" style="width:90%; padding:10px;"><br><br>
+  <p>Date:</p>
+  <input id="userDate" type="date" style="width:90%; padding:10px;"><br><br>
+  <button onclick="confirmBook()" style="padding:10px; background:green; color:white; border:none; border-radius:5px;">Confirm Book</button>
+</div>
 </body>
 </html>
