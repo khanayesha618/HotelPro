@@ -1,169 +1,68 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Kanpur & Lucknow Hotels</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Kanpur & Lucknow Hotels Booking</title>
 <style>
-body{font-family:Arial;text-align:center;background:#fff8f0}
-.hotel{background:white;padding:15px;margin:10px;border-radius:10px;box-shadow:0 0 10px #ddd}
-button{background:#ff5a00;color:white;padding:10px 20px;border:none;border-radius:5px}
-input{padding:8px;margin:5px}
-h2{color:#ff5a00}
+*{color-scheme:light}
+body{font-family:Arial;background:#f2f2f2 !important;color:#222 !important;margin:0;padding:15px}
+h1{text-align:center;color:#222}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc;font-size:16px;box-sizing:border-box;background:white;color:black}
+.card{background:white !important;color:#222 !important;border-radius:12px;overflow:hidden;margin:15px 0;box-shadow:0 2px 8px #0002}
+.card img{width:100%;height:200px;object-fit:cover;background:#ddd}
+.card-body{padding:15px}
+.price{color:green;font-weight:bold;font-size:18px}
+button{background:#25D366;color:white;border:none;padding:12px;width:100%;border-radius:8px;font-size:16px;margin-top:10px}
 </style>
 </head>
 <body>
-<h1>🏨 Kanpur & Lucknow Hotels Booking</h1>
+<h1>Kanpur & Lucknow Hotels Booking</h1>
+<input type="text" id="search" placeholder="Search hotel... Taj, Landmark likho" onkeyup="filterHotels()">
+<select id="city" onchange="filterHotels()">
+<option value="">All Cities</option>
+<option value="kanpur">Kanpur</option>
+<option value="lucknow">Lucknow</option>
+</select>
+<div id="hotels">
 
-<h2>Kanpur Hotels</h2>
-
-<div class="hotel">
-<h3>Taj Hotel - Kanpur</h3>
-<p>Price: ₹4000 / night</p>
-<input type="text" id="name1" placeholder="Apna Naam">
-<input type="date" id="date1">
-<br><button onclick="book('Taj Hotel','name1','date1')">Book Karo</button>
+<div class="card" data-name="taj hotel lucknow" data-city="lucknow">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80">
+<div class="card-body"><h3>Taj Hotel - Lucknow</h3><p>⭐ 4.8 | Luxury Rooms | Free Breakfast</p><p class="price">₹4000 / night</p><button onclick="book('Taj Hotel Lucknow')">Book Now</button></div>
 </div>
 
-<div class="hotel">
-<h3>Landmark Hotel - Kanpur</h3>
-<p>Price: ₹2500 / night</p>
-<input type="text" id="name2" placeholder="Apna Naam">
-<input type="date" id="date2">
-<br><button onclick="book('Landmark Hotel','name2','date2')">Book Karo</button>
+<div class="card" data-name="landmark hotel kanpur" data-city="kanpur">
+<img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80">
+<div class="card-body"><h3>Landmark Hotel - Kanpur</h3><p>⭐ 4.5 | Pool | Family Rooms</p><p class="price">₹2500 / night</p><button onclick="book('Landmark Hotel Kanpur')">Book Now</button></div>
 </div>
 
-<div class="hotel">
-<h3>Regency Hotel - Kanpur</h3>
-<p>Price: ₹3000 / night</p>
-<input type="text" id="name3" placeholder="Apna Naam">
-<input type="date" id="date3">
-<br><button onclick="book('Regency Hotel','name3','date3')">Book Karo</button>
+<div class="card" data-name="regency hotel kanpur" data-city="kanpur">
+<img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=80">
+<div class="card-body"><h3>Regency Hotel - Kanpur</h3><p>⭐ 4.3 | City Center | AC Rooms</p><p class="price">₹3000 / night</p><button onclick="book('Regency Hotel Kanpur')">Book Now</button></div>
 </div>
 
-<div class="hotel">
-<h3>Royal Cliff - Kanpur</h3>
-<p>Price: ₹1800 / night</p>
-<input type="text" id="name4" placeholder="Apna Naam">
-<input type="date" id="date4">
-<br><button onclick="book('Royal Cliff','name4','date4')">Book Karo</button>
+<div class="card" data-name="royal cliff kanpur" data-city="kanpur">
+<img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80">
+<div class="card-body"><h3>Royal Cliff - Kanpur</h3><p>⭐ 4.2 | Deluxe Rooms</p><p class="price">₹1800 / night</p><button onclick="book('Royal Cliff Kanpur')">Book Now</button></div>
 </div>
 
-<div class="hotel">
-<h3>Ganges Grand - Kanpur</h3>
-<p>Price: ₹3500 / night</p>
-<input type="text" id="name5" placeholder="Apna Naam">
-<input type="date" id="date5">
-<br><button onclick="book('Ganges Grand','name5','date5')">Book Karo</button>
+<div class="card" data-name="ganges grand kanpur" data-city="kanpur">
+<img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80">
+<div class="card-body"><h3>Ganges Grand - Kanpur</h3><p>⭐ 4.6 | River View</p><p class="price">₹3500 / night</p><button onclick="book('Ganges Grand Kanpur')">Book Now</button></div>
 </div>
 
-<h2>Lucknow Hotels</h2>
-
-<div class="hotel">
-<h3>Clarks Avadh - Lucknow</h3>
-<p>Price: ₹4500 / night</p>
-<input type="text" id="name6" placeholder="Apna Naam">
-<input type="date" id="date6">
-<br><button onclick="book('Clarks Avadh','name6','date6')">Book Karo</button>
 </div>
-
-<div class="hotel">
-<h3>Taj Mahal - Lucknow</h3>
-<p>Price: ₹6000 / night</p>
-<input type="text" id="name7" placeholder="Apna Naam">
-<input type="date" id="date7">
-<br><button onclick="book('Taj Mahal Lucknow','name7','date7')">Book Karo</button>
-</div>
-
 <script>
-function book(hotel, n, d){
-let name=document.getElementById(n).value;
-let date=document.getElementById(d).value;
-if(!name || !date){alert("Naam aur Date daalo!");return;}
-alert("Thank you "+name+"! "+hotel+" me aapki booking "+date+" ko confirm ho gayi!");
+function filterHotels(){
+let s=document.getElementById('search').value.toLowerCase();
+let c=document.getElementById('city').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+let name=card.getAttribute('data-name');
+let city=card.getAttribute('data-city');
+if(name.includes(s) && (c==="" || city===c)){card.style.display="block"}else{card.style.display="none"}
+});
 }
-</script>
-</body>
-</html><!DOCTYPE html>
-<html>
-<head>
-<title>Kanpur & Lucknow Hotels</title>
-<style>
-body{font-family:Arial;text-align:center;background:#fff8f0}
-.hotel{background:white;padding:15px;margin:10px;border-radius:10px;box-shadow:0 0 10px #ddd}
-button{background:#ff5a00;color:white;padding:10px 20px;border:none;border-radius:5px}
-input{padding:8px;margin:5px}
-h2{color:#ff5a00}
-</style>
-</head>
-<body>
-<h1>🏨 Kanpur & Lucknow Hotels Booking</h1>
-
-<h2>Kanpur Hotels</h2>
-
-<div class="hotel">
-<h3>Taj Hotel - Kanpur</h3>
-<p>Price: ₹4000 / night</p>
-<input type="text" id="name1" placeholder="Apna Naam">
-<input type="date" id="date1">
-<br><button onclick="book('Taj Hotel','name1','date1')">Book Karo</button>
-</div>
-
-<div class="hotel">
-<h3>Landmark Hotel - Kanpur</h3>
-<p>Price: ₹2500 / night</p>
-<input type="text" id="name2" placeholder="Apna Naam">
-<input type="date" id="date2">
-<br><button onclick="book('Landmark Hotel','name2','date2')">Book Karo</button>
-</div>
-
-<div class="hotel">
-<h3>Regency Hotel - Kanpur</h3>
-<p>Price: ₹3000 / night</p>
-<input type="text" id="name3" placeholder="Apna Naam">
-<input type="date" id="date3">
-<br><button onclick="book('Regency Hotel','name3','date3')">Book Karo</button>
-</div>
-
-<div class="hotel">
-<h3>Royal Cliff - Kanpur</h3>
-<p>Price: ₹1800 / night</p>
-<input type="text" id="name4" placeholder="Apna Naam">
-<input type="date" id="date4">
-<br><button onclick="book('Royal Cliff','name4','date4')">Book Karo</button>
-</div>
-
-<div class="hotel">
-<h3>Ganges Grand - Kanpur</h3>
-<p>Price: ₹3500 / night</p>
-<input type="text" id="name5" placeholder="Apna Naam">
-<input type="date" id="date5">
-<br><button onclick="book('Ganges Grand','name5','date5')">Book Karo</button>
-</div>
-
-<h2>Lucknow Hotels</h2>
-
-<div class="hotel">
-<h3>Clarks Avadh - Lucknow</h3>
-<p>Price: ₹4500 / night</p>
-<input type="text" id="name6" placeholder="Apna Naam">
-<input type="date" id="date6">
-<br><button onclick="book('Clarks Avadh','name6','date6')">Book Karo</button>
-</div>
-
-<div class="hotel">
-<h3>Taj Mahal - Lucknow</h3>
-<p>Price: ₹6000 / night</p>
-<input type="text" id="name7" placeholder="Apna Naam">
-<input type="date" id="date7">
-<br><button onclick="book('Taj Mahal Lucknow','name7','date7')">Book Karo</button>
-</div>
-
-<script>
-function book(hotel, n, d){
-let name=document.getElementById(n).value;
-let date=document.getElementById(d).value;
-if(!name || !date){alert("Naam aur Date daalo!");return;}
-alert("Thank you "+name+"! "+hotel+" me aapki booking "+date+" ko confirm ho gayi!");
-}
+function book(name){alert(name+" ke liye booking request bheji gayi!")}
 </script>
 </body>
 </html>
