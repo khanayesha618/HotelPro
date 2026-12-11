@@ -19,13 +19,15 @@ function App() {
           { _id: '3', name: 'Hotel Lake View', city: 'Udaipur', price: 3200, image: 'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800' }
         ]);
       });
-  }, []);
 
-  const bookNow = async (hotel) => {
-    if (!name || !phone) {
-      alert('Pehle Naam aur Phone bharo!');
-      return;
-    }
+const bookNow = async (hotel) => {
+  if (!name || !phone) {
+    alert('Pehle Naam aur Phone bharo!');
+    return;
+  }
+  setSelectedHotel(hotel);
+  setShowPayment(true);
+};
     alert(`Booking Done! ${hotel.name} - ${name}, hum call karenge: ${phone}`);
   };
 
