@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-
+import Payment from './Payment';
 function App() {
   const [hotels, setHotels] = useState([]);
   const [name, setName] = useState('');
