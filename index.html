@@ -80,13 +80,38 @@ document.getElementById('formDiv').style.display='block';
 function submitForm(){
 let n=document.getElementById('name').value;
 let p=document.getElementById('phone').value;
-let ci=document.getElementById('checkin').value;
-let co=document.getElementById('checkout').value;
-let g=document.getElementById('guests').value;
 if(n==""||p==""){alert("Naam aur Phone bharo!");return;}
-alert("Booking Confirm! \nHotel: "+selectedHotel+"\nNaam: "+n+"\nPhone: "+p+"\nCheck-in: "+ci+"\nCheck-out: "+co+"\nGuests: "+g);
 document.getElementById('formDiv').style.display='none';
+openPay();
+}
+function openPay(){
+document.getElementById('paymentModal').style.display='flex';
+}
+function closePay(){
+document.getElementById('paymentModal').style.display='none';
+}
+function doPay(){
+var n=document.getElementById('pName').value;
+var num=document.getElementById('pNum').value;
+var exp=document.getElementById('pExp').value;
+var cvv=document.getElementById('pCvv').value;
+if(!n||!num||!exp||!cvv){alert('Please fill all card details');return;}
+document.getElementById('paymentModal').style.display='none';
+alert('Payment Successful! Booking Confirmed! Hotel: '+selectedHotel);
 }
 </script>
+<div id="paymentModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:center;">
+<div style="background:white; padding:20px; border-radius:10px; width:90%; max-width:400px;">
+<h2 style="text-align:center;">Secure Payment</h2>
+<p style="text-align:center;">HotelPro Booking - Demo Payment</p>
+<input id="pName" placeholder="Card Holder Name - Ayesha Khan" style="width:100%; padding:8px; margin-bottom:10px;">
+<input id="pNum" placeholder="Card Number - 4242 4242 4242 4242" maxlength="19" style="width:100%; padding:8px; margin-bottom:10px;">
+<input id="pExp" placeholder="Expiry - MM/YY" style="width:100%; padding:8px; margin-bottom:10px;">
+<input id="pCvv" placeholder="CVV - 123" maxlength="3" type="password" style="width:100%; padding:8px; margin-bottom:15px;">
+<button onclick="doPay()" style="width:100%; padding:10px; background:#2563eb; color:white; border:none; border-radius:5px;">Pay Now</button>
+<button onclick="closePay()" style="width:100%; padding:10px; margin-top:10px; background:#eee; border:none; border-radius:5px;">Back</button>
+<p style="font-size:12px; color:#888; text-align:center;">Demo Payment - No real money deducted</p>
+</div>
+</div>
 </body>
 </html>
