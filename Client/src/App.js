@@ -28,8 +28,8 @@ const bookNow = async (hotel) => {
   setSelectedHotel(hotel);
   setShowPayment(true);
 };
-    alert(`Booking Done! ${hotel.name} - ${name}, hum call karenge: ${phone}`);
-  };
+alert(`Booking Done! ${hotel.name} - ${name}, hum call karenge: ${phone}`);
+};
 
   return (
     <div style={{ fontFamily: 'Arial', background: '#f5f5f5', minHeight: '100vh', paddingBottom: 40 }}>
