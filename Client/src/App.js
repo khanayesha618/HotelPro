@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import Payment from './Payment';
 function App() {
   const [hotels, setHotels] = useState([]);
+ const [showPayment, setShowPayment] =            useState(false);
+ const [selectedHotel, setSelectedHotel] = useState(null);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [selectedHotel, setSelectedHotel] = useState('');
