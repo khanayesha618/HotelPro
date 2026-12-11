@@ -15,7 +15,7 @@ function App() {
       .catch(() => {
         setHotels([
           { _id: '1', name: 'Hotel Taj Palace', city: 'Jaipur', price: 2500, image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800' },
-          { _id: '2', name: 'Hotel Royal Stay', city: 'Delhi', price: 1800, image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800' },
+         { _id: '2', name: 'Hotel Royal Stay', city: 'Delhi', price: 1800, image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800' },
           { _id: '3', name: 'Hotel Lake View', city: 'Udaipur', price: 3200, image: 'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800' }
         ]);
       });
